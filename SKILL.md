@@ -1,53 +1,70 @@
 ---
 name: anti-slop-ui-taste
-description: Use when building, restyling, or reviewing any web UI (landing page, dashboard, app screen, component, HTML/CSS, React, Tailwind), even if the user doesn't mention design. Replaces template defaults with choices tied to the product. Skip for backend-only work or pure logic fixes.
+description: Use when building, redesigning, or reviewing web UI (landing page, SaaS site, dashboard, app screen, component; HTML, CSS, React, Tailwind), especially to turn a generic AI-looking design into one that fits its product. Skip for backend-only work or logic fixes.
 license: MIT
 ---
 
 # Anti-slop UI taste
 
-Generic UI comes from unmade decisions. Make them before writing code.
+Generic UI comes from unmade decisions. Make them, then write code.
 
 ## Priority
 1. The user's explicit request.
-2. The project's existing design system (tokens, fonts, components). Read it first and reuse it.
+2. The project's existing design system (tokens, fonts, components).
 3. This skill.
 
-## Step 1: write a design brief (before any code)
-State it in under 8 lines:
-- **User and job:** who opens this, and the one thing they need to do.
-- **Screen type:** marketing (persuade) or product (operate).
-- **Theme:** light or dark, with the reason from where and when it is used.
-- **Palette:** neutrals plus one accent, as hex values.
-- **Type:** one or two families, with a reason tied to the subject.
-- **Layout:** what is biggest on screen and why.
-If your brief would fit an unrelated product unchanged, rewrite it.
+## Pick the mode
+- **Build:** new UI. Brief, build, check.
+- **Redesign:** existing UI looks generic. Audit, brief, rebuild, check.
+- **Review:** the user wants feedback. Audit only; change no files.
 
-## Step 2: build
+## Audit (redesign and review)
+Read the code. List up to 8 problems, each as: location, what's wrong, the fix.
+In a redesign, keep every feature, link, form field, and piece of real content. Change presentation and vague copy. If you don't know what the product does, ask.
+
+## Brief (under 8 lines, before code)
+- User, and the one job they came to do.
+- Screen type: marketing (persuade) or product (operate).
+- The most important thing on screen.
+- Theme, palette (neutrals plus one accent, hex), and one or two font families, each with a reason.
+If the brief would fit an unrelated product unchanged, rewrite it.
+
+## Build
 | Instead of | Do |
 | --- | --- |
-| Purple/indigo gradient hero or blurred blobs | Flat surface; show the real product, data, or content |
-| Three identical icon cards | A table, list, or uneven layout matching how the items differ |
-| "Elevate your workflow" | Name the object and action: "Reorder stock before it runs out" |
-| Invented stats, logos, testimonials | Real data, or a visibly marked placeholder |
-| Emoji as icons | One icon set, or no icon |
-| Near-black plus neon accent by habit | The theme your brief justifies |
-| A card around everything | Spacing and alignment to group |
+| Gradient hero or blurred blobs | Show the real product, data, or output |
+| Three identical icon cards | A table, steps, or uneven layout that matches the content |
+| Slogans such as "Supercharge your workflow" | Say what it does, to what, for whom |
+| Invented stats, logos, testimonials | Real data or a marked placeholder |
+| Emoji as icons | One icon set, or none |
+| A card around everything | Group with spacing and alignment |
 
-Swapping one banned default for another counts as failing.
+Trading one default for another (purple for black and neon, or cream and serif) counts as failing.
 
-**Marketing screens:** one focal point above the fold, one primary action, section spacing 64–112px.
-**Product screens:** no hero. Dense, scannable tables, spacing on a 4px grid, numbers right-aligned with `tabular-nums`.
+- For exact type, spacing, color, and state values, read `references/values.md`.
+- If the user names a style or has no visual direction, read `references/presets.md`.
 
-## Always
-- Text contrast at least 4.5:1 (3:1 for text 24px and up).
-- Visible `:focus-visible` style; full keyboard use.
-- Touch targets at least 44px on touch layouts.
-- No horizontal page scroll at 360px wide.
-- Design loading, empty, and error states wherever data loads.
-- Motion only in response to a user action, 150–250ms; respect `prefers-reduced-motion`.
+## Check before replying
+1. If Python is available, run `python <skill-folder>/scripts/slop_check.py <files>` and fix real findings.
+2. If you can run a browser, screenshot at 360px and 1280px and fix what you see.
+3. Report in under 4 lines: direction chosen, what changed, what you could not verify. Never claim a check you did not run.
+```[cite: 4]
 
-## Step 3: verify before replying
-If you can run a browser, screenshot at 360px and 1280px and fix what you see.
-Then check the code: unlisted gradients, fake content, low-contrast gray text, missing states.
-Report in two lines: the direction chosen, and anything you could not verify. Never claim a check you did not run.
+---
+
+### 2. Copy-Paste `README.md`
+
+```markdown
+# anti-slop-ui-taste
+
+**Turn generic AI-looking UI into UI that fits your product.**
+
+An Agent Skill for building, redesigning, and reviewing web interfaces. It keeps your existing design system and asks the agent to make real decisions before writing CSS.
+
+![A generic purple SaaS page compared with a redesigned uptime monitoring page](examples/before-after.png)
+
+*Illustrative example made by Claude following this skill. Fictional product, sample data.*
+
+## Install
+```bash
+npx skills add CoderHarlow/anti-slop-ui-taste
