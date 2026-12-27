@@ -1,43 +1,53 @@
 ---
 name: anti-slop-ui-taste
-description: Enforces high-craft, non-generic UI design taste when building web apps, landing pages, and dashboards. Prevents typical AI-slop patterns (generic purple/blue gradients, repetitive bento cards, cluttered hero sections, flat typography) and applies intentional spacing, typography, dark-first contrast, and crisp micro-interactions.
+description: Use when building, restyling, or reviewing any web UI (landing page, dashboard, app screen, component, HTML/CSS, React, Tailwind), even if the user doesn't mention design. Replaces template defaults with choices tied to the product. Skip for backend-only work or pure logic fixes.
+license: MIT
 ---
 
-# Anti-AI-Slop UI Design Taste
+# Anti-slop UI taste
 
-Apply these rules whenever generating or refactoring frontend UI (React, Next.js, Tailwind CSS, HTML/CSS).
+Generic UI comes from unmade decisions. Make them before writing code.
 
-## 1. Banned AI-Slop Patterns
-- **No default purple/indigo/cyan gradient blobs** behind every hero or card.
-- **No identical 3-column icon-in-a-circle feature grids** unless the content genuinely calls for it.
-- **No excessive glassmorphism everywhere**—reserve blur/translucency strictly for floating navbars, modals, or HUD overlays.
-- **No generic placeholder copy** ("Elevate your workflow", "Next-gen AI solutions"). Write sharp, realistic copy matching the domain.
-- **No rainbow borders or unnecessary drop-shadow soup.** Use crisp 1px borders (`border-white/10` on dark, `border-zinc-200` on light) and tonal surface elevation instead.
+## Priority
+1. The user's explicit request.
+2. The project's existing design system (tokens, fonts, components). Read it first and reuse it.
+3. This skill.
 
-## 2. Visual Hierarchy & Typography
-- Pair a **strong display font** (e.g., Space Grotesk, Syne, Plus Jakarta Sans, or Clash Display) with a **clean body font** (Inter, Geist, DM Sans) and a **monospace font** (`JetBrains Mono`) for numbers, prices, badges, and technical data.
-- Enforce tight display tracking (`tracking-tight` or `tracking-tighter`) on large headings and generous line-height (`leading-relaxed`) on body text.
-- Use size, weight, and opacity contrast (`text-zinc-100` vs `text-zinc-400` vs `text-zinc-500`) instead of slapping bright colors on every element.
+## Step 1: write a design brief (before any code)
+State it in under 8 lines:
+- **User and job:** who opens this, and the one thing they need to do.
+- **Screen type:** marketing (persuade) or product (operate).
+- **Theme:** light or dark, with the reason from where and when it is used.
+- **Palette:** neutrals plus one accent, as hex values.
+- **Type:** one or two families, with a reason tied to the subject.
+- **Layout:** what is biggest on screen and why.
+If your brief would fit an unrelated product unchanged, rewrite it.
 
-## 3. Color & Surface System
-- **Default to a restrained 60-30-10 palette:**
-  - 60% neutral background (`#09090b` / `#0a0a0c` for dark-first; `#fafafa` for light).
-  - 30% elevated surface (`#111114` / `#18181b` with subtle `1px` borders).
-  - 10% single intentional accent color (e.g., electric lime, warm amber, crimson, or crisp monochrome).
-- Maintain strong readability contrast on all interactive text and buttons.
+## Step 2: build
+| Instead of | Do |
+| --- | --- |
+| Purple/indigo gradient hero or blurred blobs | Flat surface; show the real product, data, or content |
+| Three identical icon cards | A table, list, or uneven layout matching how the items differ |
+| "Elevate your workflow" | Name the object and action: "Reorder stock before it runs out" |
+| Invented stats, logos, testimonials | Real data, or a visibly marked placeholder |
+| Emoji as icons | One icon set, or no icon |
+| Near-black plus neon accent by habit | The theme your brief justifies |
+| A card around everything | Spacing and alignment to group |
 
-## 4. Layout & Rhythm
-- Break up monotony: alternate full-width focal sections, asymmetric splits (e.g., 60/40), and tight data rows instead of repeating equal-width boxes.
-- Use generous section padding (`py-20` to `py-28`) and consistent container widths (`max-w-6xl` or `max-w-7xl`).
-- Make mobile layouts intentional—stack cleanly without overflowing horizontal padding or tiny tap targets.
+Swapping one banned default for another counts as failing.
 
-## 5. Motion & Micro-Interactions
-- Keep transitions snappy (`150ms–250ms` cubic-bezier) for hover, focus, and state changes.
-- Give buttons, cards, and tabs tactile feedback (subtle border brightening, scale `0.98` on active press, crisp focus rings).
-- Never animate everything at once—use motion to guide attention, not distract.
+**Marketing screens:** one focal point above the fold, one primary action, section spacing 64–112px.
+**Product screens:** no hero. Dense, scannable tables, spacing on a 4px grid, numbers right-aligned with `tabular-nums`.
 
-## 6. Final Output Checklist
-Before finishing any UI code, verify:
-1. Does it look like a custom-designed product rather than a default template?
-2. Is the spacing consistent and breathable on both mobile and desktop?
-3. Are interactive states (hover, active, focus, empty/loading states) actually styled?
+## Always
+- Text contrast at least 4.5:1 (3:1 for text 24px and up).
+- Visible `:focus-visible` style; full keyboard use.
+- Touch targets at least 44px on touch layouts.
+- No horizontal page scroll at 360px wide.
+- Design loading, empty, and error states wherever data loads.
+- Motion only in response to a user action, 150–250ms; respect `prefers-reduced-motion`.
+
+## Step 3: verify before replying
+If you can run a browser, screenshot at 360px and 1280px and fix what you see.
+Then check the code: unlisted gradients, fake content, low-contrast gray text, missing states.
+Report in two lines: the direction chosen, and anything you could not verify. Never claim a check you did not run.
