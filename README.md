@@ -1,19 +1,16 @@
-# Anti-AI-Slop UI Design Taste (`anti-slop-ui-taste`)
+# anti-slop-ui-taste
 
-A lightweight `SKILL.md` agent skill that stops AI coding assistants from generating generic purple-gradient SaaS templates and enforces clean, intentional, high-craft UI design.
+A one-file Agent Skill that makes a coding agent decide who a UI is for before it writes any CSS.
 
-Works with **Claude Code**, **Gemini CLI**, **Codex**, **Cursor**, and **Antigravity**.
-
-## What It Fixes
-- Discourages default purple/indigo gradient blobs and repetitive 3-column icon cards
-- Enforces restrained 60-30-10 color hierarchy and crisp 1px borders
-- Pairs strong display typography with readable body and monospace fonts
-- Adds snappy micro-interactions and intentional mobile layouts
-
-## How to Install
-
-### Claude Code
-Copy `SKILL.md` into your global or project skills folder:
+## Install
 ```bash
+npx skills add CoderHarlow/anti-slop-ui-taste
+
+
+# Claude Code (Cursor also reads this folder)
 mkdir -p ~/.claude/skills/anti-slop-ui-taste
-curl -o ~/.claude/skills/anti-slop-ui-taste/SKILL.md [https://raw.githubusercontent.com/CoderHarlow/anti-slop-ui-taste/main/SKILL.md](https://raw.githubusercontent.com/CoderHarlow/anti-slop-ui-taste/main/SKILL.md)
+curl -fsSL -o ~/.claude/skills/anti-slop-ui-taste/SKILL.md [https://raw.githubusercontent.com/CoderHarlow/anti-slop-ui-taste/main/SKILL.md](https://raw.githubusercontent.com/CoderHarlow/anti-slop-ui-taste/main/SKILL.md)
+
+# Codex, Cursor, Gemini CLI
+mkdir -p ~/.agents/skills/anti-slop-ui-taste
+curl -fsSL -o ~/.agents/skills/anti-slop-ui-taste/SKILL.md [https://raw.githubusercontent.com/CoderHarlow/anti-slop-ui-taste/main/SKILL.md](https://raw.githubusercontent.com/CoderHarlow/anti-slop-ui-taste/main/SKILL.md)
